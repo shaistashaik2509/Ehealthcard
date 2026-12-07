@@ -1,0 +1,8 @@
+<form method="POST" action="/feedback">
+    <h2>Submit Feedback</h2>
+    <input type="hidden" name="patient_id" value="{{ session['patient_id'] }}">
+    <input type="text" name="doctor_name" placeholder="Doctor Name">
+    <input type="number" name="rating" placeholder="Rating (1-5)">
+    <textarea name="review" placeholder="Write your review here"></textarea>
+    <button type="submit">Submit Feedback</button>
+</form>

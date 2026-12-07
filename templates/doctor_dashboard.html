@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h2>Doctor Dashboard</h2>
+
+    <form action="/fetch_data" method="POST">
+        <label for="rfid_uid">Enter Patient RFID UID:</label>
+        <input type="text" id="rfid_uid" name="rfid_uid" required>
+
+        <label for="selected_table">Select Table:</label>
+        <select id="selected_table" name="selected_table" required>
+            <option value="appointments">Appointments</option>
+            <option value="health_records">Health Records</option>
+            <option value="patients">Patients</option>
+        </select>
+
+        <button type="submit">Fetch Data</button>
+    </form>
+
+    <div id="result">
+        {% if data %}
+            <h3>Data from {{ table }}</h3>
+            <table>
+                <tr>
+                    {% for column in data.keys() %}
+                        <th>{{ column }}</th>
+                    {% endfor %}
+                </tr>
+                <tr>
+                    {% for value in data.values() %}
+                        <td>{{ value }}</td>
+                    {% endfor %}
+                </tr>
+            </table>
+
+            <h3>Edit Data</h3>
+            <form action="/update_data" method="POST">
+                <input type="hidden" name="table" value="{{ table }}">
+                {% for key, value in data.items() %}
+                    <label for="{{ key }}">{{ key }}:</label>
+                    <input type="text" id="{{ key }}" name="{{ key }}" value="{{ value }}">
+                {% endfor %}
+                <button type="submit">Update Data</button>
+            </form>
+        {% endif %}
+    </div>
+
+    <a href="/">Logout</a>
+</body>
+</html>
